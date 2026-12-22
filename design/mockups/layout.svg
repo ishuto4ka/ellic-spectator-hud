@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<title>ELLIC Spectator HUD — схема базовой композиции, 1920 × 1080</title>
+<defs>
+<pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#1b303a"/></pattern>
+<g id="pilot">
+<rect width="635" height="153" fill="#060d17" stroke="currentColor" stroke-width="2"/>
+<path d="M0 0H10V153H0Z M38 92H590V105H38Z" fill="currentColor"/>
+<circle cx="64" cy="47" r="28" fill="none" stroke="currentColor" stroke-width="3"/>
+<path d="M115 35H334M115 61H260M480 46H588M40 130H140M446 130H588" stroke="#c8d6e5" stroke-width="10"/>
+</g>
+<g id="pov">
+<rect width="416" height="234" fill="#132836" stroke="currentColor" stroke-width="3"/>
+<path d="M0 194L208 93L416 194M208 0V234" fill="none" stroke="#6688a0"/>
+<circle cx="208" cy="117" r="35" fill="none" stroke="currentColor" stroke-width="3"/>
+<rect y="242" width="416" height="96" fill="#060d17"/>
+<text x="208" y="302" font-size="24">KM/H　 •　 BAT　 •　 PING</text>
+</g>
+</defs>
+<rect width="1920" height="1080" fill="#0c1a25"/><rect width="1920" height="1080" fill="url(#grid)"/>
+<g font-family="Arial,sans-serif" fill="#edf6ff" text-anchor="middle" font-weight="bold">
+<use href="#pilot" x="48" y="38" color="#31d6ff"/><use href="#pilot" transform="translate(1872 38) scale(-1 1)" color="#ff4267"/>
+<rect x="701" y="38" width="518" height="153" fill="#060d17" stroke="#526074"/>
+<text x="960" y="76" font-size="20" letter-spacing="5">ELLIC ROBOTICS</text>
+<text x="960" y="139" font-size="60"><tspan fill="#31d6ff">1</tspan>　03:24　<tspan fill="#ff4267">0</tspan></text>
+<text x="960" y="176" font-size="18">РАУНД 02　 /　 В ЭФИРЕ</text>
+<rect x="740" y="275" width="440" height="62" fill="none" stroke="#9fb4c5" stroke-dasharray="6"/>
+<text x="960" y="315" font-size="24">СОБЫТИЕ</text>
+<text x="960" y="545" font-size="42" letter-spacing="6">ВИДЕО АРЕНЫ</text>
+<text x="960" y="594" font-size="24" fill="#adc4d4">CAM_01　 /　 CAM_02</text>
+<use href="#pov" x="48" y="700" color="#31d6ff"/><use href="#pov" x="1456" y="700" color="#ff4267"/>
+<text x="960" y="1024" fill="#adc4d4" font-size="22" letter-spacing="4">ELLIC　 /　 1920 × 1080</text>
+</g></svg>
