@@ -8,6 +8,7 @@
     "node": ">=22.18.0"
   },
   "scripts": {
+    "capture:local": "tsx tests/rehearsal.ts",
     "format": "prettier --write src server shared tests vite.config.ts",
     "format:check": "prettier --check src server shared tests vite.config.ts",
     "obs:setup": "tsx server/setup.ts",

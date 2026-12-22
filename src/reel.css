@@ -1,0 +1,73 @@
+.recording {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #101722;
+  display: grid;
+  place-items: center;
+}
+.recording video,
+.recording canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.recording video {
+  visibility: hidden;
+}
+.recording canvas {
+  object-fit: cover;
+  filter: blur(32px) brightness(0.42) saturate(0.68);
+  transform: scale(1.3);
+}
+.recording.HMD_01 video {
+  object-fit: cover;
+  object-position: 50% 44%;
+}
+.recording.UE_AR video {
+  height: 132%;
+}
+/* Keep the portrait action and embedded captions clear of the overlay. */
+.stage[data-reel][data-scene='ARENA_CAM_01'] :is(.camera, .demo-tag, .brand, .cue, .warning),
+.stage[data-reel][data-scene='AR_SPECTATOR'] :is(.camera, .demo-tag, .brand, .cue, .warning) {
+  transform: none;
+  animation: none;
+  bottom: auto;
+  left: 48px;
+  top: 211px;
+}
+.stage[data-reel]:is([data-scene='ARENA_CAM_01'], [data-scene='AR_SPECTATOR']) .demo-tag {
+  top: 270px;
+}
+.stage[data-reel]:is([data-scene='ARENA_CAM_01'], [data-scene='AR_SPECTATOR']) .brand {
+  left: auto;
+  right: 48px;
+}
+.stage[data-reel]:is([data-scene='ARENA_CAM_01'], [data-scene='AR_SPECTATOR']) :is(.cue, .warning) {
+  top: 341px;
+  max-width: 482px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 21px;
+}
+.stage[data-reel][data-scene='SPLIT_REALITY'] .recording.CAM_01 video {
+  height: 86%;
+  top: 7px;
+}
+.stage[data-reel][data-scene='SPLIT_REALITY'] .split span {
+  left: 695px;
+}
+.stage[data-reel][data-scene='SPLIT_REALITY'] .split span:first-child {
+  left: auto;
+  right: 797px;
+}
+.stage[data-reel][data-scene='SPLIT_REALITY'] .cue {
+  max-width: 440px;
+  font-size: 19px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.stage[data-reel][data-scene='AR_SPECTATOR'] .recording video {
+  transform: translateY(17px);
+}

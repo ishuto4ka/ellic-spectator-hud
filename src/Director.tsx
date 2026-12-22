@@ -47,6 +47,7 @@ export function Director({
   send: (c: Command) => void
 }) {
   const [picked, pick] = useState<Scene | null>(null)
+  const [recording, setRecording] = useState(false)
   const scene = picked ?? v.scene
   const mock = v.mode === 'mock'
   const m = v.match
@@ -65,7 +66,7 @@ export function Director({
             {mock ? 'Демо-матч' : 'Внешние данные'}
           </div>
           <nav>
-            <a href="/demo" target="_blank" rel="noreferrer">
+            <a href={recording ? '/demo?reel=1' : '/demo'} target="_blank" rel="noreferrer">
               Просмотр <ArrowUpRight />
             </a>
             <a href="/hud" target="_blank" rel="noreferrer">
@@ -79,10 +80,21 @@ export function Director({
               <h2>
                 <MonitorPlay /> Предпросмотр
               </h2>
-              <span className="mono">{scene}　 /　 1080p</span>
+              {v.rehearsal ? (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={recording}
+                    onChange={(e) => setRecording(e.target.checked)}
+                  />
+                  Локальная запись
+                </label>
+              ) : (
+                <span className="mono">{scene}　 /　 1080p</span>
+              )}
             </div>
             <div className="monitor">
-              <Stage preview scene={scene} view={v} online={online} />
+              <Stage preview recording={recording} scene={scene} view={v} online={online} />
             </div>
             <div className="takebar">
               <div className="program">

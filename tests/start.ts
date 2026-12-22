@@ -19,6 +19,7 @@ export async function start(env: Record<string, string> = {}) {
       OBS_ENABLED: 'false',
       DELAY_MS: '0',
       MODE: 'mock',
+      REHEARSAL_FILE: '',
       ...env,
     },
   })

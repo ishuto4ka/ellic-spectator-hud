@@ -78,6 +78,7 @@ export type ObsState = {
   inputs: Partial<Record<Source, VideoStatus>>
 }
 export interface View {
+  rehearsal: boolean
   mode: 'mock' | 'external'
   scene: Scene
   auto: boolean

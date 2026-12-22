@@ -65,6 +65,7 @@ function App() {
         view={view}
         online={online}
         preview={preview}
+        recording={preview && new URLSearchParams(location.search).get('reel') === '1'}
         scene={fixed && scenes.includes(fixed) ? fixed : view.scene}
       />
     </div>

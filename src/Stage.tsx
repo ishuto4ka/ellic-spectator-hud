@@ -14,6 +14,7 @@ import {
 import type { GameEvent, Player, Snapshot, View } from '../shared/protocol'
 import { layout, titles, type Scene } from '../shared/scenes'
 
+import { Reel } from './Reel'
 const Arena = lazy(() => import('./Arena'))
 const states = {
   live: 'В бою',
@@ -210,14 +211,17 @@ export function Stage({
   view: v,
   online,
   preview,
+  recording = false,
 }: {
   scene: Scene
   view: View
   online: boolean
   preview: boolean
+  recording?: boolean
 }) {
   const m = v.match
   const mock = v.mode === 'mock'
+  const reel = recording && v.rehearsal && mock && preview
   const slate = !layout[scene].length
   const health = online ? v.health : 'offline'
   const cue = v.cue
@@ -232,12 +236,18 @@ export function Stage({
   }, [])
   return (
     <div ref={ref} className="viewport">
-      <div className="stage" data-scene={scene} data-health={health}>
+      <div
+        className="stage"
+        data-scene={scene}
+        data-health={health}
+        data-reel={reel && !slate ? 'true' : undefined}
+      >
         {slate ? (
           <Slate m={m} results={scene === 'MATCH_RESULTS'} />
         ) : (
           <>
-            {preview && mock && (
+            {reel && <Reel scene={scene} />}
+            {preview && mock && !reel && (
               <Suspense fallback={null}>
                 <Arena scene={scene} live={m?.state === 'live' && health === 'ok'} />
               </Suspense>
@@ -265,7 +275,7 @@ export function Stage({
                       <Crosshair size={17} /> POV　 /　 0{i + 1}
                     </div>
                   )}
-                  {preview && mock && source.startsWith('HMD') && (
+                  {preview && mock && !reel && source.startsWith('HMD') && (
                     <div className="reticle">
                       <Crosshair size={pip ? 45 : 82} strokeWidth={1} />
                     </div>
@@ -307,7 +317,15 @@ export function Stage({
             {healthLabel[health]}
           </div>
         )}
-        {mock && <div className="demo-tag">{preview ? 'ДЕМО　 /　 3D-МАКЕТ' : 'ДЕМО　 /　 MOCK'}</div>}
+        {mock && (
+          <div className="demo-tag">
+            {reel && !slate
+              ? 'ЗАПИСЬ　 /　 MOCK'
+              : preview && !slate
+                ? 'ДЕМО　 /　 3D-МАКЕТ'
+                : 'ДЕМО　 /　 MOCK'}
+          </div>
+        )}
       </div>
     </div>
   )

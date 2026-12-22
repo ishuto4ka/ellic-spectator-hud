@@ -1,7 +1,7 @@
 import { createServer } from 'node:http'
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { fork, type ChildProcess } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { createReadStream, existsSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { WebSocket, WebSocketServer } from 'ws'
 import sirv from 'sirv'
@@ -20,6 +20,8 @@ const port = z.coerce
   .max(65535)
   .parse(env.PORT ?? 4173)
 const mode = z.enum(['mock', 'external']).parse(env.MODE ?? 'mock')
+const reel = mode === 'mock' ? env.REHEARSAL_FILE : undefined
+const rehearsal = !!reel && /\.mp4$/i.test(reel) && !!statSync(reel, { throwIfNoEntry: false })?.isFile()
 const delay = z.coerce
   .number()
   .int()
@@ -55,6 +57,26 @@ const server = createServer((req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff')
   res.setHeader('Cache-Control', 'no-store')
   res.setHeader('X-Frame-Options', 'SAMEORIGIN')
+  if (req.url === '/rehearsal.mp4') {
+    // Only the configured local file can be requested by our own preview.
+    if (
+      !rehearsal ||
+      !reel ||
+      req.method !== 'GET' ||
+      req.headers['x-ellic-preview'] !== '1' ||
+      req.headers['sec-fetch-site'] !== 'same-origin'
+    ) {
+      res.writeHead(404).end()
+      return
+    }
+    res.setHeader('Content-Type', 'video/mp4')
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
+    const stream = createReadStream(reel)
+    stream.on('error', () => res.destroy())
+    res.on('close', () => stream.destroy())
+    stream.pipe(res)
+    return
+  }
   if (!dev)
     res.setHeader(
       'Content-Security-Policy',
@@ -62,7 +84,7 @@ const server = createServer((req, res) => {
         port +
         ' ws://localhost:' +
         port +
-        "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'none'",
+        "; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'none'",
     )
   serve(req, res)
 })
@@ -94,6 +116,7 @@ const sockets = new WebSocketServer({ noServer: true, maxPayload: 16384, perMess
 const viewers = new Set<WebSocket>()
 function current(now: number): View {
   return {
+    rehearsal,
     scene,
     auto,
     mode,

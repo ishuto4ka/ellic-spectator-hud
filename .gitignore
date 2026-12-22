@@ -9,6 +9,11 @@ dist/
 .pnpm-store/
 .cache/
 .tmp/
+design/mockups/local/
+*.mp4
+*.mov
+*.mkv
+*.webm
 coverage/
 playwright-report/
 test-results/

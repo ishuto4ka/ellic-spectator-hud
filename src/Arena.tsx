@@ -295,7 +295,7 @@ function init(canvas: HTMLCanvasElement) {
     world.add(robot)
     return { robot, halo }
   })
-  function angle(source: Source) {
+  function angle(source: Source, t: number) {
     const ar = source === 'UE_AR'
     floor.material.map = maps[Number(ar)]
     bots.forEach((b) => {
@@ -312,7 +312,12 @@ function init(canvas: HTMLCanvasElement) {
       cam.lookAt(aim.x, 1.55, aim.z)
       cam.fov = 51
     } else {
-      if (ar) cam.position.set(2, 12, 12)
+      if (ar)
+        cam.position.set(
+          Math.sin(t * 0.21) * 9,
+          8.5 + Math.cos(t * 0.32) * 3.2,
+          12 + Math.sin(t * 0.21) * 1.6,
+        )
       else if (source === 'CAM_02') cam.position.set(-7, 6, -13)
       else cam.position.set(7, 5.7, 13)
       cam.lookAt(0, 1.32, 0)
@@ -327,7 +332,7 @@ function init(canvas: HTMLCanvasElement) {
     })
     bots.forEach(({ robot }, i) => robot.lookAt(bots[1 - i].robot.position))
     for (const slot of layout[scene]) {
-      angle(slot.source)
+      angle(slot.source, t)
       const { x, y, width, height } = slot
       if (width === 960) {
         cam.fov = 57
