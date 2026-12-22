@@ -28,12 +28,14 @@ export class Feed {
   private received=0
   private connected=false
   private synchronized=false
+  private onScreen=false
   private cueUntil=0
   private pending:{at:number;frame:Frame}[]=[]
   constructor(readonly delay:number, private onAir:(frame:Frame)=>void){}
   connect(connected:boolean){
     this.connected=connected
     this.synchronized=false
+    this.onScreen=false
     this.pending=[]
     this.cueUntil=0
   }
@@ -41,7 +43,7 @@ export class Feed {
     if(!this.connected) return this.last?'offline':'waiting'
     if(!this.synchronized) return 'syncing'
     if(now-this.received>3000) return 'stale'
-    return this.match?.match_id===this.last?.match_id?'ok':'syncing'
+    return this.onScreen && this.match?.match_id===this.last?.match_id?'ok':'syncing'
   }
   cue(now:number){return this.health(now)==='ok' && now<this.cueUntil ? this.events[0]??null : null}
   receive(raw:string, now:number) {
@@ -56,7 +58,7 @@ export class Feed {
     if(!changed && (frame.sequence<=this.sequence || frame.timestamp<this.timestamp)) return reject()
     if(frame.type==='event'){
       if(changed || !this.synchronized || !this.last || now-this.received>3000) return reject()
-      if(frame.sequence!==this.sequence+1){this.synchronized=false;return reject()}
+      if(frame.sequence!==this.sequence+1){this.synchronized=false;this.onScreen=false;this.pending=[];return reject()}
       const valid=(id:string)=>this.last!.players.some(p=>p.id===id)
       const e=frame.event
       if('actor' in e && (!valid(e.actor) || !valid(e.target) || e.actor===e.target)) return reject()
@@ -74,7 +76,7 @@ export class Feed {
     return true
   }
   tick(now:number){
-    if(now-this.received>3000) {this.pending=[];this.cueUntil=0}
+    if(now-this.received>3000) {this.pending=[];this.cueUntil=0;this.onScreen=false}
     while(this.pending.length && this.pending[0].at<=now){
       const {frame}=this.pending.shift()!
       if(frame.type==='snapshot'){
@@ -82,6 +84,7 @@ export class Feed {
         const transition=changed || frame.state!==this.match?.state
         if(changed){this.events=[];this.cueUntil=0}
         this.match=frame
+        this.onScreen=true
         if(transition) this.onAir(frame)
       }else{
         this.events=[frame,...this.events].slice(0,8)

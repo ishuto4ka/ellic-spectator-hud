@@ -51,9 +51,10 @@ async function take(next:Scene){
   }
   switching=false
 }
+// Resolve the complete playout tick before requesting one OBS transition.
+let suggested:Scene|undefined
 const feed=new Feed(delay,frame=>{
-  const next=autoScene(frame)
-  if(auto && next && next!==scene) void take(next)
+  if(auto) suggested=autoScene(frame)??suggested
 })
 let publisher:WebSocket|undefined, mock:ChildProcess|undefined
 const sockets=new WebSocketServer({noServer:true,maxPayload:16384,perMessageDeflate:false})
@@ -99,7 +100,12 @@ server.on('upgrade',(req,socket,head)=>{
 let last='', touched=0
 const timer=setInterval(()=>{
   const now=Date.now()
+  suggested=undefined
   feed.tick(now)
+  if(suggested && feed.health(now)==='ok'){
+    const next=feed.match?.state==='finished'?'MATCH_RESULTS':suggested
+    if(next!==scene || switching) void take(next)
+  }
   const state=JSON.stringify(current(now))
   if(last===state && now-touched<1000) return
   last=state;touched=now

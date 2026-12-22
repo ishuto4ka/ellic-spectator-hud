@@ -178,7 +178,7 @@ function init(canvas:HTMLCanvasElement){
   world.add(floor)
   const banner=texture(1024,160,g=>{
     g.fillStyle='#081523';g.fillRect(0,0,1024,160)
-    g.textAlign='center';g.fillStyle='#dbeeff';g.font='italic 900 100px Arial';g.fillText('ELLIC  /  ROBOTICS',512,115)
+    g.textAlign='center';g.fillStyle='#dbeeff';g.font='italic 900 86px Arial';g.fillText('ELLIC  /  ROBOTICS',512,111)
   })
   for(let n=0;n<4;n++){
     const sign=new T.Mesh(new T.PlaneGeometry(10,1.56),new T.MeshBasicMaterial({map:banner}))
@@ -229,6 +229,10 @@ function init(canvas:HTMLCanvasElement){
     for(const slot of layout[scene]){
       angle(slot.source)
       const {x,y,width,height}=slot
+      if(width===960){
+        cam.fov=57
+        cam.updateProjectionMatrix()
+      }
       renderer.setScissor(x,1080-y-height,width,height)
       // Center-crop the two 16:9 images in the split composition.
       renderer.setViewport(x+(width-height*16/9)/2,1080-y-height,height*16/9,height)

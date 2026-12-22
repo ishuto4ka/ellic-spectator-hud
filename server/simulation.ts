@@ -14,6 +14,7 @@ export class Simulation {
   private sequence=0
   private ticks=0
   private intermission=0
+  private knockout=0
   constructor(private send:(f:Frame)=>void){}
   snapshot(){
     this.match.timestamp=Date.now()
@@ -25,6 +26,7 @@ export class Simulation {
   }
   private start(){
     this.ticks=0
+    this.knockout=0
     const m=this.match
     m.state='live'
     m.remaining_ms=60000
@@ -33,6 +35,7 @@ export class Simulation {
     this.event({kind:'round_start'})
   }
   private end(winner:number){
+    this.knockout=0
     const m=this.match
     const p=m.players[winner]
     m.score[winner]++
@@ -57,7 +60,7 @@ export class Simulation {
     this.event({kind:'hit',actor:p.id,target:t.id,damage})
     if(!t.hp) {
       this.event({kind:'elimination',actor:p.id,target:t.id})
-      this.end(i)
+      this.knockout=5
     }
   }
   operate(op:DemoOp){
@@ -73,7 +76,7 @@ export class Simulation {
       this.end(i)
       return
     }
-    if(m.state==='live'){
+    if(m.state==='live' && !this.knockout){
       if(op==='hit1'||op==='hit2'){this.hit(op==='hit1'?0:1);return}
       if(op==='endRound'){this.end(this.leader());return}
     }
@@ -86,6 +89,11 @@ export class Simulation {
   tick(){
     const m=this.match
     if(m.state==='break' && --this.intermission<=0){m.round++;this.start();return}
+    if(m.state==='live' && this.knockout){
+      if(--this.knockout===0) this.end(this.leader())
+      else this.snapshot()
+      return
+    }
     if(m.state==='live'){
       this.ticks++
       m.remaining_ms=Math.max(0,m.remaining_ms-500)
