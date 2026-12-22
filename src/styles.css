@@ -1,0 +1,62 @@
+@import './stage.css';
+:root{color-scheme:dark;--cyan:#51deff;--pink:#ff476f;--lime:#67ecc0;--yellow:#ffc468;--muted:#91a2ba;--line:#253142;--panel:#111924;--display:'Russo One',sans-serif;font:16px 'Exo 2 Variable',sans-serif;color:#f5f8fc;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+html,body,#root{background:transparent!important;margin:0}
+.screen{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+.screen .viewport{width:min(100vw,177.7777778vh)}
+.loading,.console{min-height:100vh;background:#090e16}
+.loading{display:grid;place-items:center}
+.wrap{max-width:1660px;padding:0 clamp(16px,3vw,56px) 40px;margin:auto}
+.console svg{width:18px;height:18px;stroke-width:1.75;flex-shrink:0}
+.console header,.console nav,.console a,.console button,.strip,.takebar,.program,.readout>div,.strip h2,.strip label,.dot,.scenes button div{display:flex;align-items:center;gap:10px}
+.console header{height:80px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.console header img{width:37px}
+.console header b{font:26px var(--display);letter-spacing:1px}
+.console header>span{font-size:19px;color:#b9c9de;font-weight:550;letter-spacing:.5px}
+.chip{background:#ffbf5b12;border:1px solid #ffbf5b44;border-radius:4px;padding:5px 9px;margin-left:10px;text-transform:uppercase;font-size:12px;letter-spacing:1px;font-weight:700}
+.console nav{margin-left:auto;gap:24px}
+.console a{color:#c1cfdf;font-weight:550;text-decoration:none;gap:5px;font-size:15px}
+.console a:hover{color:white}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,26vw,412px);gap:32px}
+.strip,.takebar,.scenes button div,.readout>div{justify-content:space-between}
+.strip{height:62px;padding-top:5px}
+.strip h2{font-size:18px;letter-spacing:.2px;margin:0;font-weight:620}
+.strip h2 svg{color:#879db6;width:20px;height:20px}
+.strip label,.dot{font-size:14px;color:#b4c3d6}
+.strip label{cursor:pointer}
+.strip input{appearance:none;cursor:pointer;background:#293747;width:36px;height:20px;border-radius:12px;padding:3px}
+.strip input:before{content:'';display:block;width:14px;height:14px;border-radius:100%;background:#c6d3e2;transition:transform .2s}
+.strip input:checked{background:var(--cyan)}
+.strip input:checked:before{transform:translateX(16px);background:#0b1521}
+.mono,.console small{font-size:12px;color:var(--muted);letter-spacing:1.1px;font-weight:650}
+.monitor{background:#0d1520;overflow:hidden;border-radius:9px 9px 0 0;outline:1px solid var(--line)}
+.takebar,.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:16px 19px}
+.takebar{border-radius:0 0 9px 9px}
+.program span,.program-dot,.dot:before{content:'';display:block;width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px #ff476f66}
+.dot:before{background:currentColor;box-shadow:none;width:7px;height:7px}
+.program small,.program b{display:block}
+.program b{font-weight:600;margin-top:3px}
+.console button{background:#192433;color:#eef6ff;padding:11px 13px;border-radius:6px;border:1px solid #2a384a;cursor:pointer;font:550 14px 'Exo 2 Variable',sans-serif;justify-content:center;transition:background .15s}
+.console button:hover:enabled{background:#253446;border-color:#58718d}
+.console button:disabled{opacity:.52;cursor:default}
+.console .primary{background:var(--cyan);color:#07141e;font-weight:750;padding:13px 22px;font-size:16px}
+.console .primary:hover:enabled{background:#90eaff}
+.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.scenes button{align-items:flex-start;flex-direction:column;gap:16px;font-size:16px;background:var(--panel);padding:16px}
+.scenes button div{width:100%;color:#96aac3}
+.scenes button svg{width:22px;height:22px}
+.scenes button.picked{border-color:var(--cyan);background:#112b3a}
+.scenes .picked div,.console .cyan{color:var(--cyan)}
+.console .pink{color:var(--pink)}
+.console .yellow{color:var(--yellow)}
+.console .green{color:var(--lime)}
+.readout,.log{color:#a7b8cc;display:grid;gap:11px;font-size:15px}
+.readout b{font-weight:600;color:#e3edf8}
+.readout p{margin:0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:14px}
+.controls button{padding:10px 6px;gap:7px}
+.controls button:last-child{grid-column:span 2}
+.log{font-size:14px;overflow-wrap:anywhere}
+.log small{margin-right:5px}
+@media(max-width:1050px){.columns{grid-template-columns:1fr;gap:0}.wrap{max-width:920px}.console header>span{display:none}.console a{font-size:13px}.console nav{gap:10px}}
+@media(max-width:640px){.console header{flex-wrap:wrap;height:auto;padding:16px 0}.console nav{width:100%;justify-content:space-between}.scenes{grid-template-columns:1fr 1fr}.console .primary{font-size:13px;padding:12px}.takebar{padding:12px}.strip h2{font-size:16px}.strip .mono{font-size:10px}.strip{height:52px}}
