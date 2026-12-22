@@ -1,0 +1,45 @@
+{
+  "name": "ellic-spectator-hud",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "tsx watch server/index.ts --dev",
+    "build": "tsc --noEmit && vite build",
+    "start": "tsx server/index.ts",
+    "demo": "pnpm build && pnpm start",
+    "test": "tsx --test tests/*.test.ts",
+    "check": "pnpm build && pnpm test && pnpm test:browser",
+    "test:browser": "tsx tests/browser.ts",
+    "capture": "tsx tests/browser.ts --capture"
+  },
+  "dependencies": {
+    "@fontsource-variable/exo-2": "^5.2.5",
+    "@fontsource/russo-one": "^5.2.5",
+    "lucide-react": "^0.562.0",
+    "obs-websocket-js": "^5.0.6",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "sirv": "^3.0.2",
+    "three": "^0.182.0",
+    "tsx": "^4.21.0",
+    "ws": "^8.18.3",
+    "zod": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.182.0",
+    "@types/ws": "^8.18.1",
+    "@types/pngjs": "^6.0.5",
+    "pngjs": "^7.0.0",
+    "playwright-core": "^1.57.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1"
+  }
+}
