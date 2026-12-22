@@ -65,6 +65,8 @@ try {
   assert.deepEqual(await hud.locator('.bars,.digits').allTextContents(), stats)
   await click('Оборвать связь на 5 с')
   await hud.waitForSelector('[data-health="offline"]')
+  await demo.waitForSelector('[data-health="offline"] .warning')
+  await demo.waitForFunction(() => getComputedStyle(document.querySelector('.warning')!).opacity === '1')
   assert.deepEqual(await hud.locator('.bars,.digits').allTextContents(), stats)
   await shot(demo, 'data-loss')
   await hud.waitForSelector('[data-health="ok"]')
