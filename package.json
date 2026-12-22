@@ -8,6 +8,8 @@
     "node": ">=22.18.0"
   },
   "scripts": {
+    "format": "prettier --write src server shared tests vite.config.ts",
+    "format:check": "prettier --check src server shared tests vite.config.ts",
     "obs:setup": "tsx server/setup.ts",
     "dev": "tsx watch server/index.ts --dev",
     "build": "tsc --noEmit && vite build",
@@ -33,13 +35,14 @@
   },
   "devDependencies": {
     "@types/node": "^24.10.0",
+    "@types/pngjs": "^6.0.5",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@types/three": "^0.182.0",
     "@types/ws": "^8.18.1",
-    "@types/pngjs": "^6.0.5",
-    "pngjs": "^7.0.0",
     "playwright-core": "^1.57.0",
+    "pngjs": "^7.0.0",
+    "prettier": "3.7.4",
     "typescript": "^5.9.3",
     "vite": "^7.3.1"
   }

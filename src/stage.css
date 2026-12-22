@@ -1,86 +1,509 @@
-.viewport{width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;container-type:inline-size}
-.stage{width:1920px;height:1080px;transform-origin:top left;transform:scale(var(--scale,1));position:relative;overflow:hidden;color:#f5fbff;text-transform:uppercase;--rim:#ffffff32;--glass:linear-gradient(112deg,#0c1522fa,#080f19f2)}
-.stage>*{position:absolute}
-.stage svg{flex-shrink:0;width:24px;height:24px}
-.side0{--team:var(--cyan);--tint:#51deff24;left:48px}
-.side1{--team:var(--pink);--tint:#ff476f24;right:48px}
-.plate{background:var(--glass);box-shadow:inset 0 0 0 1px var(--rim),0 6px 24px #02091642;border-radius:6px}
-.pilot,.score{top:38px;height:153px}
-.pilot{display:flex;width:635px;gap:21px;padding:14px 22px;align-items:center;border-left:6px solid var(--team);background:linear-gradient(100deg,var(--tint),transparent 80%),var(--glass)}
-.pilot.side1{flex-direction:row-reverse;border:0;border-right:6px solid var(--team);background:linear-gradient(-100deg,var(--tint),transparent 80%),var(--glass)}
-.avatar,.stage .avatar{width:114px;height:121px;object-fit:cover;color:var(--team);clip-path:polygon(0 0,85% 0,100% 14%,100% 100%,0 100%)}
-.side1 .avatar{clip-path:polygon(15% 0,100% 0,100% 100%,0 100%,0 14%)}
-.detail{flex:1;min-width:0}
-.who,.stats,.bars,.league,.phase,.digits,.cue,.camera,.brand,.warning,.pov,.tele small,.verdict,.waiting,.duel{display:flex;align-items:center}
-.who,.bars,.digits{justify-content:space-between}
-.who{font:36px/1.1 var(--display);gap:10px}
-.who b,.ranking b,.duel b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.who span{font-size:26px;color:var(--team)}
-.stats{gap:14px;font-weight:650;font-size:19px;color:#c1cfe0;letter-spacing:1px;margin:2px 0 11px}
-.stats strong{color:var(--team)}
-.stage i{height:13px;width:2px;background:#546377;display:block}
-.side1 .who,.side1 .stats,.side1 .bars{flex-direction:row-reverse}
-.hp{height:12px;background:#303e50;position:relative;overflow:hidden;transform:skewX(-11deg)}
-.hp div{height:100%;background:var(--team);transition:width .34s cubic-bezier(.15,.55,.3,1)}
-.hp:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),#101926 calc(10% - 3px) 10%)}
-.hp.low div{background:#ffbf55}
-.bars{color:#acbdd2;font-size:18px;font-weight:650;margin-top:6px;word-spacing:3px}
-.bars b{color:#fff;font-size:21px}
-.score{left:701px;width:518px;text-align:center;padding:11px 26px;background:linear-gradient(#142031fa,#070e19f7)}
-.league,.phase,.camera,.brand,.warning,.cue,.verdict,.duel,.waiting{justify-content:center;gap:12px}
-.league{letter-spacing:4.5px;font-weight:750;color:#c3d4e5;font-size:17px}
-.league img{width:24px}
-.digits{font:66px/1.2 var(--display);letter-spacing:1px}
-.digits b{font-size:60px;font-weight:400;min-width:82px;color:var(--cyan)}
-.digits b:last-child{color:var(--pink)}
-.urgent{color:#ffb44c}
-.phase{font-size:19px;letter-spacing:2px;font-weight:670}
-.phase em{font-style:normal;color:var(--lime)}
-.stage[data-health]:not([data-health="ok"]) .phase em{color:var(--muted)}
-.camera,.brand,.cue,.warning,.demo-tag{left:50%;transform:translateX(-50%);white-space:nowrap}
-.camera{top:207px;font:650 17px 'Exo 2 Variable';letter-spacing:2px;padding:10px 24px}
-.camera span{width:9px;height:9px;border-radius:50%;background:#ff476f}
-.cue,.warning{font:24px var(--display);padding:16px 27px;top:270px;animation:flash .24s ease-out;max-width:1750px}
-.cue svg{color:#ffcb6b}
-.warning{background:#ffca73;color:#101722;font-size:19px;border-radius:4px;top:270px}
-.demo-tag,.brand{letter-spacing:3px;font-weight:730;font-size:19px;text-shadow:0 2px 5px #000;bottom:53px;padding:8px 17px;background:#060c17b8;border-radius:4px}
-.brand img{width:24px}
-.demo-tag{bottom:109px;color:#ffda90;font-size:15px;letter-spacing:2px}
-.slot{display:grid;place-items:center}
-.slot.inset{outline:3px solid var(--team);box-shadow:0 8px 24px #0005}
-.pov{position:absolute;left:-3px;top:-37px;height:35px;padding:0 28px 0 12px;background:var(--team);color:#06131f;font:19px var(--display);gap:10px;clip-path:polygon(0 0,87% 0,100% 100%,0 100%)}
-.pov svg{width:19px}
-.side1 .pov{right:-3px;left:auto;clip-path:polygon(13% 0,100% 0,100% 100%,0 100%);padding:0 12px 0 28px}
-.tele{display:flex;align-items:center;top:942px;width:416px;height:96px;text-align:center}
-.tele div{flex:1;font:28px var(--display)}
-.tele div+div{border-left:1px solid var(--rim)}
-.tele small{justify-content:center;gap:8px;font:650 16px 'Exo 2 Variable';color:#b9c9dc;letter-spacing:1.6px;margin-bottom:6px}
-.tele svg{width:21px;height:21px;color:var(--team)}
-.reticle{position:absolute;filter:drop-shadow(0 0 3px #000)}
-.reticle svg{width:80px;height:80px}
-.inset .reticle svg{width:42px;height:42px}
-.missing,.technical{background:repeating-linear-gradient(-45deg,#162033 0 20px,#141e2e 20px 40px);width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:13px;font-size:21px;font-weight:700;letter-spacing:1px}
-.technical{color:#aabed2}
-.split{left:959px;height:100%;border-left:2px solid #fff9}
-.split span{position:absolute;top:217px;left:310px;font:18px var(--display);padding:9px 16px;background:#050914de;border-radius:4px;white-space:nowrap}
-.split span:first-child{left:auto;right:310px}
-.slate{inset:0;background:radial-gradient(ellipse at 2% 55%,#16435a91,transparent 58%),radial-gradient(ellipse at 99% 45%,#70193470,transparent 58%),linear-gradient(115deg,#09121e,#0a0c16);display:flex;align-items:center;flex-direction:column;justify-content:center}
-.slate:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(118deg,transparent 0 89px,#ffffff08 89px 90px);pointer-events:none}
-.slate .league{position:absolute;top:100px;font-size:27px;letter-spacing:8px}
-.slate .league img{width:45px}
-.slate h1{font:86px var(--display);margin:0 0 48px;letter-spacing:2px}
-.slate h1 span{color:var(--cyan)}
-.sign{position:absolute;bottom:50px;letter-spacing:6px;color:#aab8ca;font-weight:700}
-.ranking{display:flex;gap:20px}
-.ranking>div{border-top:5px solid var(--team);background:var(--glass);width:640px;height:294px;display:grid;grid-template-columns:145px 1fr auto;align-items:center;gap:14px;padding:43px 32px 32px}
-.ranking b{font:39px var(--display)}
-.ranking strong{font:92px var(--display);color:var(--team)}
-.ranking>div>div{grid-column:span 3;font-size:27px;letter-spacing:1px;text-align:center;color:#c8d6e8;font-weight:700}
-.verdict,.waiting,.duel{margin-top:48px;color:var(--team,#e6fbff);gap:23px;font:35px var(--display);max-width:1600px;overflow-wrap:anywhere}
-.verdict svg,.waiting svg{width:46px;height:46px}
-.duel{color:#8e9caa;font-size:28px}
-.duel b{color:var(--cyan);max-width:620px}
-.duel b:last-child{color:var(--pink)}
-.waiting{margin-top:0;letter-spacing:6px}
-@keyframes flash{from{opacity:0;transform:translate(-50%,10px)}}
-@media(prefers-reduced-motion:reduce){.stage *{animation:none!important;transition:none!important}}
+.viewport {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  position: relative;
+  container-type: inline-size;
+}
+.stage {
+  width: 1920px;
+  height: 1080px;
+  transform-origin: top left;
+  transform: scale(var(--scale, 1));
+  position: relative;
+  overflow: hidden;
+  color: #f5fbff;
+  text-transform: uppercase;
+  --rim: #ffffff32;
+  --glass: linear-gradient(112deg, #0c1522fa, #080f19f2);
+}
+.stage > * {
+  position: absolute;
+}
+.stage svg {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+.side0 {
+  --team: var(--cyan);
+  --tint: #51deff24;
+  left: 48px;
+}
+.side1 {
+  --team: var(--pink);
+  --tint: #ff476f24;
+  right: 48px;
+}
+.plate {
+  background: var(--glass);
+  box-shadow:
+    inset 0 0 0 1px var(--rim),
+    0 6px 24px #02091642;
+  border-radius: 6px;
+}
+.pilot,
+.score {
+  top: 38px;
+  height: 153px;
+}
+.pilot {
+  display: flex;
+  width: 635px;
+  gap: 21px;
+  padding: 14px 22px;
+  align-items: center;
+  border-left: 6px solid var(--team);
+  background: linear-gradient(100deg, var(--tint), transparent 80%), var(--glass);
+}
+.pilot.side1 {
+  flex-direction: row-reverse;
+  border: 0;
+  border-right: 6px solid var(--team);
+  background: linear-gradient(-100deg, var(--tint), transparent 80%), var(--glass);
+}
+.avatar,
+.stage .avatar {
+  width: 114px;
+  height: 121px;
+  object-fit: cover;
+  color: var(--team);
+  clip-path: polygon(0 0, 85% 0, 100% 14%, 100% 100%, 0 100%);
+}
+.side1 .avatar {
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%, 0 14%);
+}
+.detail {
+  flex: 1;
+  min-width: 0;
+}
+.who,
+.stats,
+.bars,
+.league,
+.phase,
+.digits,
+.cue,
+.camera,
+.brand,
+.warning,
+.pov,
+.tele small,
+.verdict,
+.waiting,
+.duel {
+  display: flex;
+  align-items: center;
+}
+.who,
+.bars,
+.digits {
+  justify-content: space-between;
+}
+.who {
+  font: 36px/1.1 var(--display);
+  gap: 10px;
+}
+.who b,
+.ranking b,
+.duel b {
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.who span {
+  font-size: 26px;
+  color: var(--team);
+}
+.stats {
+  gap: 14px;
+  font-weight: 650;
+  font-size: 19px;
+  color: #c1cfe0;
+  letter-spacing: 1px;
+  margin: 2px 0 11px;
+}
+.stats strong {
+  color: var(--team);
+}
+.stage i {
+  height: 13px;
+  width: 2px;
+  background: #546377;
+  display: block;
+}
+.side1 .who,
+.side1 .stats,
+.side1 .bars {
+  flex-direction: row-reverse;
+}
+.hp {
+  height: 12px;
+  background: #303e50;
+  position: relative;
+  overflow: hidden;
+  transform: skewX(-11deg);
+}
+.hp div {
+  height: 100%;
+  background: var(--team);
+  transition: width 0.34s cubic-bezier(0.15, 0.55, 0.3, 1);
+}
+.hp:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(10% - 3px),
+    #101926 calc(10% - 3px) 10%
+  );
+}
+.hp.low div {
+  background: #ffbf55;
+}
+.bars {
+  color: #acbdd2;
+  font-size: 18px;
+  font-weight: 650;
+  margin-top: 6px;
+  word-spacing: 3px;
+}
+.bars b {
+  color: #fff;
+  font-size: 21px;
+}
+.score {
+  left: 701px;
+  width: 518px;
+  text-align: center;
+  padding: 11px 26px;
+  background: linear-gradient(#142031fa, #070e19f7);
+}
+.league,
+.phase,
+.camera,
+.brand,
+.warning,
+.cue,
+.verdict,
+.duel,
+.waiting {
+  justify-content: center;
+  gap: 12px;
+}
+.league {
+  letter-spacing: 4.5px;
+  font-weight: 750;
+  color: #c3d4e5;
+  font-size: 17px;
+}
+.league img {
+  width: 24px;
+}
+.digits {
+  font: 66px/1.2 var(--display);
+  letter-spacing: 1px;
+}
+.digits b {
+  font-size: 60px;
+  font-weight: 400;
+  min-width: 82px;
+  color: var(--cyan);
+}
+.digits b:last-child {
+  color: var(--pink);
+}
+.urgent {
+  color: #ffb44c;
+}
+.phase {
+  font-size: 19px;
+  letter-spacing: 2px;
+  font-weight: 670;
+}
+.phase em {
+  font-style: normal;
+  color: var(--lime);
+}
+.stage[data-health]:not([data-health='ok']) .phase em {
+  color: var(--muted);
+}
+.camera,
+.brand,
+.cue,
+.warning,
+.demo-tag {
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.camera {
+  top: 207px;
+  font: 650 17px 'Exo 2 Variable';
+  letter-spacing: 2px;
+  padding: 10px 24px;
+}
+.camera span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff476f;
+}
+.cue,
+.warning {
+  font: 24px var(--display);
+  padding: 16px 27px;
+  top: 270px;
+  animation: flash 0.24s ease-out;
+  max-width: 1750px;
+}
+.cue svg {
+  color: #ffcb6b;
+}
+.warning {
+  background: #ffca73;
+  color: #101722;
+  font-size: 19px;
+  border-radius: 4px;
+  top: 270px;
+}
+.demo-tag,
+.brand {
+  letter-spacing: 3px;
+  font-weight: 730;
+  font-size: 19px;
+  text-shadow: 0 2px 5px #000;
+  bottom: 53px;
+  padding: 8px 17px;
+  background: #060c17b8;
+  border-radius: 4px;
+}
+.brand img {
+  width: 24px;
+}
+.demo-tag {
+  bottom: 109px;
+  color: #ffda90;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+.slot {
+  display: grid;
+  place-items: center;
+}
+.slot.inset {
+  outline: 3px solid var(--team);
+  box-shadow: 0 8px 24px #0005;
+}
+.pov {
+  position: absolute;
+  left: -3px;
+  top: -37px;
+  height: 35px;
+  padding: 0 28px 0 12px;
+  background: var(--team);
+  color: #06131f;
+  font: 19px var(--display);
+  gap: 10px;
+  clip-path: polygon(0 0, 87% 0, 100% 100%, 0 100%);
+}
+.pov svg {
+  width: 19px;
+}
+.side1 .pov {
+  right: -3px;
+  left: auto;
+  clip-path: polygon(13% 0, 100% 0, 100% 100%, 0 100%);
+  padding: 0 12px 0 28px;
+}
+.tele {
+  display: flex;
+  align-items: center;
+  top: 942px;
+  width: 416px;
+  height: 96px;
+  text-align: center;
+}
+.tele div {
+  flex: 1;
+  font: 28px var(--display);
+}
+.tele div + div {
+  border-left: 1px solid var(--rim);
+}
+.tele small {
+  justify-content: center;
+  gap: 8px;
+  font: 650 16px 'Exo 2 Variable';
+  color: #b9c9dc;
+  letter-spacing: 1.6px;
+  margin-bottom: 6px;
+}
+.tele svg {
+  width: 21px;
+  height: 21px;
+  color: var(--team);
+}
+.reticle {
+  position: absolute;
+  filter: drop-shadow(0 0 3px #000);
+}
+.reticle svg {
+  width: 80px;
+  height: 80px;
+}
+.inset .reticle svg {
+  width: 42px;
+  height: 42px;
+}
+.missing,
+.technical {
+  background: repeating-linear-gradient(-45deg, #162033 0 20px, #141e2e 20px 40px);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.technical {
+  color: #aabed2;
+}
+.split {
+  left: 959px;
+  height: 100%;
+  border-left: 2px solid #fff9;
+}
+.split span {
+  position: absolute;
+  top: 217px;
+  left: 310px;
+  font: 18px var(--display);
+  padding: 9px 16px;
+  background: #050914de;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.split span:first-child {
+  left: auto;
+  right: 310px;
+}
+.slate {
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 2% 55%, #16435a91, transparent 58%),
+    radial-gradient(ellipse at 99% 45%, #70193470, transparent 58%),
+    linear-gradient(115deg, #09121e, #0a0c16);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+.slate:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(118deg, transparent 0 89px, #ffffff08 89px 90px);
+  pointer-events: none;
+}
+.slate .league {
+  position: absolute;
+  top: 100px;
+  font-size: 27px;
+  letter-spacing: 8px;
+}
+.slate .league img {
+  width: 45px;
+}
+.slate h1 {
+  font: 86px var(--display);
+  margin: 0 0 48px;
+  letter-spacing: 2px;
+}
+.slate h1 span {
+  color: var(--cyan);
+}
+.sign {
+  position: absolute;
+  bottom: 50px;
+  letter-spacing: 6px;
+  color: #aab8ca;
+  font-weight: 700;
+}
+.ranking {
+  display: flex;
+  gap: 20px;
+}
+.ranking > div {
+  border-top: 5px solid var(--team);
+  background: var(--glass);
+  width: 640px;
+  height: 294px;
+  display: grid;
+  grid-template-columns: 145px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 43px 32px 32px;
+}
+.ranking b {
+  font: 39px var(--display);
+}
+.ranking strong {
+  font: 92px var(--display);
+  color: var(--team);
+}
+.ranking > div > div {
+  grid-column: span 3;
+  font-size: 27px;
+  letter-spacing: 1px;
+  text-align: center;
+  color: #c8d6e8;
+  font-weight: 700;
+}
+.verdict,
+.waiting,
+.duel {
+  margin-top: 48px;
+  color: var(--team, #e6fbff);
+  gap: 23px;
+  font: 35px var(--display);
+  max-width: 1600px;
+  overflow-wrap: anywhere;
+}
+.verdict svg,
+.waiting svg {
+  width: 46px;
+  height: 46px;
+}
+.duel {
+  color: #8e9caa;
+  font-size: 28px;
+}
+.duel b {
+  color: var(--cyan);
+  max-width: 620px;
+}
+.duel b:last-child {
+  color: var(--pink);
+}
+.waiting {
+  margin-top: 0;
+  letter-spacing: 6px;
+}
+@keyframes flash {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
