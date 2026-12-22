@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import { Feed, autoScene } from '../server/feed'
 import { Simulation } from '../server/simulation'
@@ -6,6 +7,11 @@ import { message, type Frame, type GameEvent } from '../shared/protocol'
 
 const snapshot=new Simulation(()=>{}).match
 const now=snapshot.timestamp
+test('published JSON examples match the executable v1 schema',()=>{
+  const markdown=readFileSync(new URL('../docs/api.md',import.meta.url),'utf8')
+  const frames=[...markdown.matchAll(/```json\n([\s\S]*?)\n```/g)].map(m=>message.parse(JSON.parse(m[1])))
+  assert.deepEqual(frames.map(f=>f.type),['snapshot','event'])
+})
 const event:GameEvent={match_id:snapshot.match_id,sequence:1,timestamp:now,version:1,type:'event',
   event:{kind:'hit',actor:'p1',target:'p2',damage:10}}
 test('strict validation of identity, version, values, names and local avatar paths',()=>{
