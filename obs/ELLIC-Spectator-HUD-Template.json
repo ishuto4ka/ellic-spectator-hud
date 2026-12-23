@@ -1,0 +1,1304 @@
+{
+  "name": "ELLIC Spectator HUD Template",
+  "sources": [
+    {
+      "name": "TEST_CAM_01",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000001",
+      "settings": {
+        "url": "http://127.0.0.1:4173/obs/test-signal.html?input=CAM_01",
+        "width": 1920,
+        "height": 1080,
+        "is_local_file": false,
+        "fps_custom": true,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": false,
+        "reroute_audio": true
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "IN_CAM_01",
+      "id": "scene",
+      "versioned_id": "scene",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000002",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "TEST_CAM_01",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000001",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "TEST_CAM_02",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000003",
+      "settings": {
+        "url": "http://127.0.0.1:4173/obs/test-signal.html?input=CAM_02",
+        "width": 1920,
+        "height": 1080,
+        "is_local_file": false,
+        "fps_custom": true,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": false,
+        "reroute_audio": true
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "IN_CAM_02",
+      "id": "scene",
+      "versioned_id": "scene",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000004",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "TEST_CAM_02",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000003",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "TEST_HMD_01",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000005",
+      "settings": {
+        "url": "http://127.0.0.1:4173/obs/test-signal.html?input=HMD_01",
+        "width": 1920,
+        "height": 1080,
+        "is_local_file": false,
+        "fps_custom": true,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": false,
+        "reroute_audio": true
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "IN_HMD_01",
+      "id": "scene",
+      "versioned_id": "scene",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000006",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "TEST_HMD_01",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000005",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "TEST_HMD_02",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000007",
+      "settings": {
+        "url": "http://127.0.0.1:4173/obs/test-signal.html?input=HMD_02",
+        "width": 1920,
+        "height": 1080,
+        "is_local_file": false,
+        "fps_custom": true,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": false,
+        "reroute_audio": true
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "IN_HMD_02",
+      "id": "scene",
+      "versioned_id": "scene",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000008",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "TEST_HMD_02",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000007",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "TEST_UE_AR",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000009",
+      "settings": {
+        "url": "http://127.0.0.1:4173/obs/test-signal.html?input=UE_AR",
+        "width": 1920,
+        "height": 1080,
+        "is_local_file": false,
+        "fps_custom": true,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": false,
+        "reroute_audio": true
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "IN_UE_AR",
+      "id": "scene",
+      "versioned_id": "scene",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000010",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "TEST_UE_AR",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000009",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "HUD_ARENA_CAM_01",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000011",
+      "settings": {
+        "url": "http://127.0.0.1:4173/hud?scene=ARENA_CAM_01",
+        "width": 1920,
+        "height": 1080,
+        "is_local_file": false,
+        "fps_custom": true,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": false,
+        "reroute_audio": true
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "ARENA_CAM_01",
+      "id": "scene",
+      "versioned_id": "scene",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000012",
+      "settings": {
+        "id_counter": 4,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "IN_CAM_01",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000002",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "IN_HMD_01",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000006",
+            "id": 2,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 48,
+              "y": 700
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 416,
+              "y": 234
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "IN_HMD_02",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000008",
+            "id": 3,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 1456,
+              "y": 700
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 416,
+              "y": 234
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "HUD_ARENA_CAM_01",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000011",
+            "id": 4,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "HUD_ARENA_CAM_02",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000013",
+      "settings": {
+        "url": "http://127.0.0.1:4173/hud?scene=ARENA_CAM_02",
+        "width": 1920,
+        "height": 1080,
+        "is_local_file": false,
+        "fps_custom": true,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": false,
+        "reroute_audio": true
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "ARENA_CAM_02",
+      "id": "scene",
+      "versioned_id": "scene",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000014",
+      "settings": {
+        "id_counter": 4,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "IN_CAM_02",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000004",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "IN_HMD_01",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000006",
+            "id": 2,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 48,
+              "y": 700
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 416,
+              "y": 234
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "IN_HMD_02",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000008",
+            "id": 3,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 1456,
+              "y": 700
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 416,
+              "y": 234
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "HUD_ARENA_CAM_02",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000013",
+            "id": 4,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "HUD_PILOT_01_POV",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000015",
+      "settings": {
+        "url": "http://127.0.0.1:4173/hud?scene=PILOT_01_POV",
+        "width": 1920,
+        "height": 1080,
+        "is_local_file": false,
+        "fps_custom": true,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": false,
+        "reroute_audio": true
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "PILOT_01_POV",
+      "id": "scene",
+      "versioned_id": "scene",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000016",
+      "settings": {
+        "id_counter": 3,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "IN_HMD_01",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000006",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "IN_HMD_02",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000008",
+            "id": 2,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 1456,
+              "y": 700
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 416,
+              "y": 234
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "HUD_PILOT_01_POV",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000015",
+            "id": 3,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "HUD_PILOT_02_POV",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000017",
+      "settings": {
+        "url": "http://127.0.0.1:4173/hud?scene=PILOT_02_POV",
+        "width": 1920,
+        "height": 1080,
+        "is_local_file": false,
+        "fps_custom": true,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": false,
+        "reroute_audio": true
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "PILOT_02_POV",
+      "id": "scene",
+      "versioned_id": "scene",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000018",
+      "settings": {
+        "id_counter": 3,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "IN_HMD_02",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000008",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "IN_HMD_01",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000006",
+            "id": 2,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 48,
+              "y": 700
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 416,
+              "y": 234
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "HUD_PILOT_02_POV",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000017",
+            "id": 3,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "HUD_AR_SPECTATOR",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000019",
+      "settings": {
+        "url": "http://127.0.0.1:4173/hud?scene=AR_SPECTATOR",
+        "width": 1920,
+        "height": 1080,
+        "is_local_file": false,
+        "fps_custom": true,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": false,
+        "reroute_audio": true
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "AR_SPECTATOR",
+      "id": "scene",
+      "versioned_id": "scene",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000020",
+      "settings": {
+        "id_counter": 2,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "IN_UE_AR",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000010",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "HUD_AR_SPECTATOR",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000019",
+            "id": 2,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "HUD_SPLIT_REALITY",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000021",
+      "settings": {
+        "url": "http://127.0.0.1:4173/hud?scene=SPLIT_REALITY",
+        "width": 1920,
+        "height": 1080,
+        "is_local_file": false,
+        "fps_custom": true,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": false,
+        "reroute_audio": true
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "SPLIT_REALITY",
+      "id": "scene",
+      "versioned_id": "scene",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000022",
+      "settings": {
+        "id_counter": 3,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "IN_CAM_01",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000002",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 960,
+              "y": 1080
+            },
+            "crop_left": 480,
+            "crop_right": 480,
+            "crop_top": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "IN_UE_AR",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000010",
+            "id": 2,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 960,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 960,
+              "y": 1080
+            },
+            "crop_left": 480,
+            "crop_right": 480,
+            "crop_top": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "HUD_SPLIT_REALITY",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000021",
+            "id": 3,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "HUD_MATCH_RESULTS",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000023",
+      "settings": {
+        "url": "http://127.0.0.1:4173/hud?scene=MATCH_RESULTS",
+        "width": 1920,
+        "height": 1080,
+        "is_local_file": false,
+        "fps_custom": true,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": false,
+        "reroute_audio": true
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "MATCH_RESULTS",
+      "id": "scene",
+      "versioned_id": "scene",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000024",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "HUD_MATCH_RESULTS",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000023",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "HUD_STANDBY",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000025",
+      "settings": {
+        "url": "http://127.0.0.1:4173/hud?scene=STANDBY",
+        "width": 1920,
+        "height": 1080,
+        "is_local_file": false,
+        "fps_custom": true,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": false,
+        "reroute_audio": true
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "STANDBY",
+      "id": "scene",
+      "versioned_id": "scene",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000026",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "HUD_STANDBY",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000025",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "ELLIC_DEMO",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000027",
+      "settings": {
+        "url": "http://127.0.0.1:4173/demo",
+        "width": 1920,
+        "height": 1080,
+        "is_local_file": false,
+        "fps_custom": true,
+        "fps": 30,
+        "shutdown": true,
+        "restart_when_active": false,
+        "reroute_audio": true
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    },
+    {
+      "name": "REHEARSAL_DEMO",
+      "id": "scene",
+      "versioned_id": "scene",
+      "uuid": "b98cef42-c4d1-46cf-a546-000000000028",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "ELLIC_DEMO",
+            "source_uuid": "b98cef42-c4d1-46cf-a546-000000000027",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "enabled": true,
+      "muted": true,
+      "mixers": 0,
+      "volume": 1
+    }
+  ],
+  "groups": [],
+  "scene_order": [
+    {
+      "name": "ARENA_CAM_01"
+    },
+    {
+      "name": "ARENA_CAM_02"
+    },
+    {
+      "name": "PILOT_01_POV"
+    },
+    {
+      "name": "PILOT_02_POV"
+    },
+    {
+      "name": "AR_SPECTATOR"
+    },
+    {
+      "name": "SPLIT_REALITY"
+    },
+    {
+      "name": "MATCH_RESULTS"
+    },
+    {
+      "name": "STANDBY"
+    },
+    {
+      "name": "REHEARSAL_DEMO"
+    },
+    {
+      "name": "IN_CAM_01"
+    },
+    {
+      "name": "IN_CAM_02"
+    },
+    {
+      "name": "IN_HMD_01"
+    },
+    {
+      "name": "IN_HMD_02"
+    },
+    {
+      "name": "IN_UE_AR"
+    }
+  ],
+  "canvases": [],
+  "current_scene": "ARENA_CAM_01",
+  "current_program_scene": "ARENA_CAM_01",
+  "transitions": [],
+  "transition_duration": 200,
+  "preview_locked": true,
+  "version": 2
+}
