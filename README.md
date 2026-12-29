@@ -8,6 +8,18 @@
 
 *Реальный снимок приложения 1920 × 1080. Видео заменено локальной 3D-сценой. Игровые показатели поступают от Mock Server.*
 
+## Материалы для заказчика
+
+[Релиз репетиции OBS от 29.12.2026](https://github.com/ishuto4ka/ellic-spectator-hud/releases/tag/obs-rehearsal-2026-12-29) содержит готовый комплект и две оригинальные записи проверки. Формат MKV, разрешение 1920 × 1080, 30 кадр/с.
+
+| Материал | Содержание |
+| --- | --- |
+| [Комплект OBS](https://github.com/ishuto4ka/ellic-spectator-hud/releases/download/obs-rehearsal-2026-12-29/ELLIC-OBS-Template.zip) | 14 сцен, профиль 1080p30, инструкция по запуску и подключению пяти входов |
+| [Запись 01](https://github.com/ishuto4ka/ellic-spectator-hud/releases/download/obs-rehearsal-2026-12-29/ELLIC-OBS-rehearsal-01.mkv) | 2 мин 04 с, 54,7 МБ |
+| [Запись 02](https://github.com/ishuto4ka/ellic-spectator-hud/releases/download/obs-rehearsal-2026-12-29/ELLIC-OBS-rehearsal-02.mkv) | 8 мин 05 с, 200,7 МБ |
+
+Записи можно скачать и открыть в проигрывателе с поддержкой MKV. Для собственного интерактивного демо нужен проект и локальный сервер, описанные ниже. [Инструкция комплекта OBS](obs/README.md)
+
 ## Быстрый запуск
 
 Нужны Git, Node.js 22.18 или новее и pnpm 11.25.0. Для 3D-просмотра нужен браузер с WebGL 2. В готовой локальной копии начните с установки зависимостей.
@@ -47,11 +59,11 @@ pnpm demo
 
 [Схема](design/mockups/layout.svg) · [Встречная камера](design/mockups/arena-cam-02.png) · [POV 01](design/mockups/pilot-01-pov.png) · [POV 02](design/mockups/pilot-02-pov.png) · [AR-наблюдатель](design/mockups/ar-spectator.png) · [Ожидание](design/mockups/standby.png) · [Потеря данных](design/mockups/data-loss.png) · [PNG с прозрачностью](design/mockups/transparent-hud.png)
 
-Короткий монтаж с телефона можно использовать для [локальной репетиции](docs/rehearsal.md). Фрагменты арены, одного шлема и виртуальной камеры воспроизводятся независимо. Запись и кадры с ней исключены из репозитория.
+Короткий монтаж с телефона можно использовать для [локальной репетиции](docs/rehearsal.md). Фрагменты арены, одного шлема и виртуальной камеры воспроизводятся независимо. Исходный монтаж хранится локально. Отдельные записи OBS от 29 декабря доступны в материалах для заказчика выше.
 
 ## OBS Studio
 
-**Для проверки у заказчика** запустите `pnpm demo` на компьютере с OBS. Затем в OBS выберите **Коллекция сцен → Импорт**, откройте файл шаблона и выберите коллекцию **ELLIC Spectator HUD Template v2**. Базовое разрешение OBS — 1920 × 1080. В шаблоне восемь эфирных сцен, пять заранее созданных браузерных источников с тестовыми заставками и 3D-демо. Камеры и Unreal для первой проверки не требуются. [Скачать шаблон JSON](https://raw.githubusercontent.com/ishuto4ka/ellic-spectator-hud/main/obs/ELLIC-Spectator-HUD-Template.json) · [Инструкция по импорту](docs/obs-rehearsal.md)
+**Для проверки у заказчика** запустите `pnpm demo` на компьютере с OBS. Затем в OBS выберите **Коллекция сцен → Импорт**, откройте файл шаблона и выберите коллекцию **ELLIC Spectator HUD Template v2**. Базовое разрешение OBS — 1920 × 1080. В шаблоне восемь эфирных сцен, пять заранее созданных браузерных источников с тестовыми заставками и 3D-демо. Камеры и Unreal для первой проверки не требуются. [Скачать комплект с профилем 1080p30](https://github.com/ishuto4ka/ellic-spectator-hud/releases/download/obs-rehearsal-2026-12-29/ELLIC-OBS-Template.zip) · [Скачать шаблон JSON](https://raw.githubusercontent.com/ishuto4ka/ellic-spectator-hud/main/obs/ELLIC-Spectator-HUD-Template.json) · [Инструкция по импорту](docs/obs-rehearsal.md)
 
 | Что подключаете | Куда добавить | Имя источника |
 | --- | --- | --- |
