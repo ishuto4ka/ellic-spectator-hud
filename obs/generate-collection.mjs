@@ -22,7 +22,7 @@ function source(name, id, settings) {
   return entry
 }
 
-function browser(name, route) {
+function browser(name, route, { keepAlive = false } = {}) {
   return source(name, 'browser_source', {
     url: origin + route,
     width: 1920,
@@ -30,7 +30,7 @@ function browser(name, route) {
     is_local_file: false,
     fps_custom: true,
     fps: 30,
-    shutdown: true,
+    shutdown: !keepAlive,
     restart_when_active: false,
     reroute_audio: true,
   })
@@ -63,7 +63,7 @@ function scene(name, tracks) {
 
 const inputs = Object.fromEntries(
   sources.map((id) => {
-    const signal = browser('TEST_' + id, '/obs/test-signal.html?input=' + id)
+    const signal = browser(id, '/obs/test-signal.html?input=' + id, { keepAlive: true })
     return [id, scene('IN_' + id, [[signal, full]])]
   }),
 )
@@ -77,7 +77,7 @@ for (const name of scenes) {
 scene('REHEARSAL_DEMO', [[browser('ELLIC_DEMO', '/demo'), full]])
 const order = [...scenes, 'REHEARSAL_DEMO', ...sources.map((id) => 'IN_' + id)]
 const collection = {
-  name: 'ELLIC Spectator HUD Template',
+  name: 'ELLIC Spectator HUD Template v2',
   sources: manifest,
   groups: [],
   scene_order: order.map((name) => ({ name })),

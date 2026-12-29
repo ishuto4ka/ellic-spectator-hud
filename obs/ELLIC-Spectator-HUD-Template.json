@@ -1,8 +1,8 @@
 {
-  "name": "ELLIC Spectator HUD Template",
+  "name": "ELLIC Spectator HUD Template v2",
   "sources": [
     {
-      "name": "TEST_CAM_01",
+      "name": "CAM_01",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "uuid": "b98cef42-c4d1-46cf-a546-000000000001",
@@ -13,7 +13,7 @@
         "is_local_file": false,
         "fps_custom": true,
         "fps": 30,
-        "shutdown": true,
+        "shutdown": false,
         "restart_when_active": false,
         "reroute_audio": true
       },
@@ -32,7 +32,7 @@
         "custom_size": false,
         "items": [
           {
-            "name": "TEST_CAM_01",
+            "name": "CAM_01",
             "source_uuid": "b98cef42-c4d1-46cf-a546-000000000001",
             "id": 1,
             "visible": true,
@@ -66,7 +66,7 @@
       "volume": 1
     },
     {
-      "name": "TEST_CAM_02",
+      "name": "CAM_02",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "uuid": "b98cef42-c4d1-46cf-a546-000000000003",
@@ -77,7 +77,7 @@
         "is_local_file": false,
         "fps_custom": true,
         "fps": 30,
-        "shutdown": true,
+        "shutdown": false,
         "restart_when_active": false,
         "reroute_audio": true
       },
@@ -96,7 +96,7 @@
         "custom_size": false,
         "items": [
           {
-            "name": "TEST_CAM_02",
+            "name": "CAM_02",
             "source_uuid": "b98cef42-c4d1-46cf-a546-000000000003",
             "id": 1,
             "visible": true,
@@ -130,7 +130,7 @@
       "volume": 1
     },
     {
-      "name": "TEST_HMD_01",
+      "name": "HMD_01",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "uuid": "b98cef42-c4d1-46cf-a546-000000000005",
@@ -141,7 +141,7 @@
         "is_local_file": false,
         "fps_custom": true,
         "fps": 30,
-        "shutdown": true,
+        "shutdown": false,
         "restart_when_active": false,
         "reroute_audio": true
       },
@@ -160,7 +160,7 @@
         "custom_size": false,
         "items": [
           {
-            "name": "TEST_HMD_01",
+            "name": "HMD_01",
             "source_uuid": "b98cef42-c4d1-46cf-a546-000000000005",
             "id": 1,
             "visible": true,
@@ -194,7 +194,7 @@
       "volume": 1
     },
     {
-      "name": "TEST_HMD_02",
+      "name": "HMD_02",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "uuid": "b98cef42-c4d1-46cf-a546-000000000007",
@@ -205,7 +205,7 @@
         "is_local_file": false,
         "fps_custom": true,
         "fps": 30,
-        "shutdown": true,
+        "shutdown": false,
         "restart_when_active": false,
         "reroute_audio": true
       },
@@ -224,7 +224,7 @@
         "custom_size": false,
         "items": [
           {
-            "name": "TEST_HMD_02",
+            "name": "HMD_02",
             "source_uuid": "b98cef42-c4d1-46cf-a546-000000000007",
             "id": 1,
             "visible": true,
@@ -258,7 +258,7 @@
       "volume": 1
     },
     {
-      "name": "TEST_UE_AR",
+      "name": "UE_AR",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "uuid": "b98cef42-c4d1-46cf-a546-000000000009",
@@ -269,7 +269,7 @@
         "is_local_file": false,
         "fps_custom": true,
         "fps": 30,
-        "shutdown": true,
+        "shutdown": false,
         "restart_when_active": false,
         "reroute_audio": true
       },
@@ -288,7 +288,7 @@
         "custom_size": false,
         "items": [
           {
-            "name": "TEST_UE_AR",
+            "name": "UE_AR",
             "source_uuid": "b98cef42-c4d1-46cf-a546-000000000009",
             "id": 1,
             "visible": true,

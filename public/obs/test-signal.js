@@ -12,6 +12,6 @@ if (entry) {
   const [description, color] = entry
   document.querySelector('#source').textContent = source
   document.querySelector('#description').textContent = description
-  document.querySelector('#mapping').textContent = 'Сцена IN_' + source + ' · источник ' + source
+  document.querySelector('#mapping').textContent = 'IN_' + source + ' → ' + source + ' → Свойства → URL'
   document.documentElement.style.setProperty('--accent', color)
 }
