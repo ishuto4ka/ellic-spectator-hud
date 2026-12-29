@@ -10,15 +10,15 @@
 
 ## Материалы для заказчика
 
-[Релиз репетиции OBS от 29.12.2026](https://github.com/ishuto4ka/ellic-spectator-hud/releases/tag/obs-rehearsal-2026-12-29) содержит готовый комплект и две оригинальные записи проверки. Формат MKV, разрешение 1920 × 1080, 30 кадр/с.
+[Релиз репетиции OBS от 29.12.2026](https://github.com/ishuto4ka/ellic-spectator-hud/releases/tag/obs-rehearsal-2026-12-29) содержит готовый комплект и две записи проверки в MP4 (H.264/AAC), 1920 × 1080, 30 кадр/с. Контейнер заменён без перекодирования.
 
 | Материал | Содержание |
 | --- | --- |
 | [Комплект OBS](https://github.com/ishuto4ka/ellic-spectator-hud/releases/download/obs-rehearsal-2026-12-29/ELLIC-OBS-Template.zip) | 14 сцен, профиль 1080p30, инструкция по запуску и подключению пяти входов |
-| [Запись 01](https://github.com/ishuto4ka/ellic-spectator-hud/releases/download/obs-rehearsal-2026-12-29/ELLIC-OBS-rehearsal-01.mkv) | 2 мин 04 с, 54,7 МБ |
-| [Запись 02](https://github.com/ishuto4ka/ellic-spectator-hud/releases/download/obs-rehearsal-2026-12-29/ELLIC-OBS-rehearsal-02.mkv) | 8 мин 05 с, 200,7 МБ |
+| [Запись 01](https://github.com/ishuto4ka/ellic-spectator-hud/releases/download/obs-rehearsal-2026-12-29/ELLIC-OBS-rehearsal-01.mp4) | 2 мин 03 с, 54,7 МБ |
+| [Запись 02](https://github.com/ishuto4ka/ellic-spectator-hud/releases/download/obs-rehearsal-2026-12-29/ELLIC-OBS-rehearsal-02.mp4) | 8 мин 03 с, 201,0 МБ |
 
-Записи можно скачать и открыть в проигрывателе с поддержкой MKV. Для собственного интерактивного демо нужен проект и локальный сервер, описанные ниже. [Инструкция комплекта OBS](obs/README.md)
+Записи можно скачать и открыть в проигрывателе с поддержкой MP4. Для собственного интерактивного демо нужен проект и локальный сервер, описанные ниже. [Инструкция комплекта OBS](obs/README.md)
 
 ## Быстрый запуск
 
